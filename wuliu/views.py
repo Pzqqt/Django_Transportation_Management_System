@@ -1251,7 +1251,7 @@ def edit_cargo_price_payment(request):
 
     def _check_before_edit(cpp_obj_):
         # 只能在提交之前修改, 只有创建人拥有修改权限
-        return any([
+        return all([
             cpp_obj_.status in (CargoPricePayment.Statuses.Created, CargoPricePayment.Statuses.Rejected),
             get_logged_user(request) == cpp_obj_.create_user,
         ])
